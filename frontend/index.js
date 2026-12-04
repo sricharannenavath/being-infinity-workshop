@@ -42,3 +42,20 @@ function randomUser(){
         console.log(err);
     })
 }
+function MyrandomUser(){
+    fetch('/api/users/randomuser') //self path
+    .then(function(res){
+        return res.json();
+    })
+    .then(function(data){
+        var userImage =  document.getElementById("user-image");
+        var userName = document.getElementById("user-name");
+        var userGender = document.getElementById("user-gender"); 
+        userImage.src = data.image;
+        userName.innerHTML = data.name;
+        userGender.innerHTML = data.gender;  
+    })
+    .catch(function(err){
+        console.log(err);
+    })
+}
